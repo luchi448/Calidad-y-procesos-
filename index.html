@@ -1,0 +1,405 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Repositorio Calidad — Aviatur (Mockup)</title>
+  <meta name="description" content="Mockup responsive de repositorio de calidad y procesos para Aviatur: documentos, procesos, noticias, imágenes y videos." />
+  <style>
+    :root{
+      --blue-deep:#003366; /* institucional */
+      --blue-bright:#00AEEF; /* acento */
+      --bg:#f5f7fa;
+      --card:#ffffff;
+      --muted:#6b7280;
+      --accent:#00c2a8; /* verde menta como acento secundario */
+      --glass: rgba(255,255,255,0.7);
+      --radius:14px;
+      --shadow: 0 6px 18px rgba(2,6,23,0.08);
+      font-family: Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{margin:0;background:linear-gradient(180deg,var(--bg),#e9eef6);color:#0f172a}
+
+    /* Header */
+    header{display:flex;align-items:center;justify-content:space-between;padding:18px 28px;background:linear-gradient(90deg,var(--card),rgba(255,255,255,0.85));backdrop-filter:blur(6px);box-shadow:var(--shadow);position:sticky;top:0;z-index:40}
+    .brand{display:flex;gap:12px;align-items:center}
+    .logo{width:52px;height:52px;border-radius:12px;background:linear-gradient(135deg,var(--blue-deep),var(--blue-bright));display:flex;align-items:center;justify-content:center;color:white;font-weight:700;font-size:18px}
+    .brand h1{margin:0;font-size:16px}
+    .brand p{margin:0;font-size:12px;color:var(--muted)}
+
+    /* Search & controls */
+    .controls{display:flex;gap:12px;align-items:center}
+    .search{display:flex;align-items:center;background:var(--card);padding:8px 12px;border-radius:12px;box-shadow:0 3px 10px rgba(2,6,23,0.06);min-width:320px}
+    .search input{border:0;outline:0;background:transparent;font-size:14px;width:100%}
+    .btn{padding:8px 12px;border-radius:10px;border:0;background:var(--blue-deep);color:white;cursor:pointer;font-weight:600}
+    .btn.ghost{background:transparent;color:var(--blue-deep);border:1px solid rgba(0,51,102,0.08)}
+
+    /* Layout */
+    .wrap{max-width:1200px;margin:28px auto;padding:0 20px}
+    .grid{display:grid;grid-template-columns:1fr 380px;gap:20px}
+
+    /* Left column */
+    .card{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);padding:18px}
+    .hero{display:flex;gap:18px;align-items:center}
+    .hero .left{flex:1}
+    .hero h2{margin:0 0 6px 0}
+    .hero p{margin:0;color:var(--muted)}
+
+    /* Quick cards */
+    .quick{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:14px}
+    .quick .q{background:linear-gradient(180deg,var(--glass),#ffffff);padding:12px;border-radius:12px;text-align:center}
+    .q h3{margin:0;font-size:18px}
+    .q p{margin:4px 0 0 0;color:var(--muted);font-size:13px}
+
+    /* Repositorios list */
+    .repos{margin-top:18px}
+    .repo-list{display:grid;gap:10px}
+    .repo{display:flex;align-items:center;gap:14px;padding:12px;border-radius:12px;border:1px solid rgba(2,6,23,0.04)}
+    .repo .ic{width:44px;height:44px;border-radius:8px;background:linear-gradient(135deg,var(--blue-bright),var(--accent));display:flex;align-items:center;justify-content:center;color:white;font-weight:700}
+    .repo .meta{flex:1}
+    .repo h4{margin:0;font-size:15px}
+    .repo p{margin:2px 0 0;color:var(--muted);font-size:13px}
+    .repo .actions{display:flex;gap:8px}
+
+    /* Right column */
+    .sidebar .section{margin-bottom:16px}
+    .news-item{display:flex;gap:10px;padding:10px;border-radius:10px}
+    .news-item img{width:72px;height:56px;object-fit:cover;border-radius:8px}
+    .kpi{display:flex;gap:10px;align-items:center}
+    .kpi .num{font-size:20px;font-weight:700}
+    .gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+    .gallery .thumb{height:68px;border-radius:8px;background:linear-gradient(135deg,#dcefff,#f0fff6);display:flex;align-items:center;justify-content:center;font-weight:700;color:var(--muted)}
+
+    /* Process map */
+    .process-map{height:220px;border-radius:12px;overflow:hidden;padding:12px;background:linear-gradient(180deg,#ffffff,#f7fbff);display:flex;align-items:center;justify-content:center}
+    .node{display:inline-flex;align-items:center;justify-content:center;padding:8px 12px;border-radius:999px;border:2px solid rgba(0,0,0,0.06);cursor:pointer}
+    .node.active{background:var(--blue-bright);color:white;border-color:transparent;box-shadow:0 8px 22px rgba(0,170,238,0.12)}
+
+    /* Viewer modal */
+    .modal{position:fixed;inset:0;background:rgba(2,6,23,0.6);display:none;align-items:center;justify-content:center;z-index:80}
+    .modal.active{display:flex}
+    .modal .panel{width:min(1100px,95%);max-height:88vh;background:var(--card);border-radius:12px;padding:18px;overflow:auto}
+
+    /* Footer */
+    footer{max-width:1200px;margin:34px auto;padding:18px;text-align:center;color:var(--muted);font-size:13px}
+
+    /* Responsive */
+    @media (max-width:980px){
+      .grid{grid-template-columns:1fr}
+      .quick{grid-template-columns:repeat(2,1fr)}
+      .gallery{grid-template-columns:repeat(4,1fr)}
+      .search{min-width:200px}
+    }
+    @media (max-width:560px){
+      .quick{grid-template-columns:repeat(1,1fr)}
+      .gallery{grid-template-columns:repeat(3,1fr)}
+      .brand h1{font-size:14px}
+      .brand p{display:none}
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <div class="logo">AV</div>
+      <div>
+        <h1>Repositorio de Calidad</h1>
+        <p>Aviatur · Gestión y procesos</p>
+      </div>
+    </div>
+
+    <div class="controls">
+      <div class="search" role="search">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M21 21l-4.35-4.35" stroke="#7b8794" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <input id="q" placeholder="Buscar procesos, políticas, documentos..." />
+      </div>
+      <button class="btn ghost" onclick="toggleDark()">Modo</button>
+      <button class="btn" onclick="openNewDocForm()">Subir</button>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="grid">
+      <div>
+        <section class="card hero">
+          <div class="left">
+            <h2>Centro de Calidad y Procesos</h2>
+            <p>Repositorio centralizado de políticas, procesos, formatos y evidencia. Explora, revisa y aporta mejoras.</p>
+
+            <div class="quick" aria-hidden>
+              <div class="q"><h3 id="kpi-docs">0</h3><p>Documentos</p></div>
+              <div class="q"><h3 id="kpi-proc">0</h3><p>Procesos</p></div>
+              <div class="q"><h3 id="kpi-upd">0</h3><p>Actualizaciones</p></div>
+            </div>
+          </div>
+          <div class="right" style="min-width:220px;text-align:right">
+            <small style="color:var(--muted)">Última sincronización: <strong id="last-sync">--</strong></small>
+            <div style="height:10px"></div>
+            <button class="btn" onclick="loadRepositories()">Cargar repositorios</button>
+          </div>
+        </section>
+
+        <section class="card repos">
+          <h3>Repositorios</h3>
+          <div class="repo-list" id="repo-list">
+            <!-- repos dinámicos -->
+          </div>
+        </section>
+
+        <section class="card" style="margin-top:18px">
+          <h3>Mapa de procesos</h3>
+          <div class="process-map" id="process-map">
+            <!-- nodos -->
+            <div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center">
+              <div class="node" onclick="selectNode('Planificar')">Planificar</div>
+              <div class="node" onclick="selectNode('Operar')">Operar</div>
+              <div class="node" onclick="selectNode('Controlar')">Controlar</div>
+              <div class="node" onclick="selectNode('Mejorar')">Mejorar</div>
+            </div>
+          </div>
+        </section>
+
+      </div>
+
+      <aside class="sidebar">
+        <div class="card section">
+          <h4>Noticias & Novedades</h4>
+          <div id="news-list">
+            <!-- noticias -->
+          </div>
+        </div>
+
+        <div class="card section">
+          <h4>KPI / Indicadores</h4>
+          <div class="kpi">
+            <div style="flex:1">
+              <div class="num" id="kpi-sat">0%</div>
+              <div style="color:var(--muted);font-size:13px">Satisfacción</div>
+            </div>
+            <div style="width:8px"></div>
+            <div style="flex:1;text-align:right">
+              <div class="num" id="kpi-compl">0%</div>
+              <div style="color:var(--muted);font-size:13px">Cumplimiento</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card section">
+          <h4>Galería</h4>
+          <div class="gallery" id="gallery">
+            <!-- thumbnails -->
+          </div>
+          <div style="height:12px"></div>
+          <button class="btn ghost" onclick="openMediaCenter()">Ver multimedia</button>
+        </div>
+
+        <div class="card section">
+          <h4>Atajos</h4>
+          <div style="display:grid;gap:8px">
+            <button class="btn ghost" onclick="loadNews()">Actualizar noticias</button>
+            <button class="btn" onclick="openDoc('policy-01')">Política de Calidad</button>
+            <button class="btn ghost" onclick="openDoc('proc-ventas')">Proceso: Ventas</button>
+          </div>
+        </div>
+
+      </aside>
+    </div>
+  </main>
+
+  <footer>
+    Aviatur · Repositorio de Calidad — Mockup interactivo • Diseño corporativo y funcional
+  </footer>
+
+  <!-- Modal viewer -->
+  <div class="modal" id="modal">
+    <div class="panel" role="dialog" aria-modal="true">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+        <h3 id="modal-title">Documento</h3>
+        <div>
+          <button class="btn ghost" onclick="closeModal()">Cerrar</button>
+        </div>
+      </div>
+      <div id="modal-body">
+        <!-- contenido dinámico -->
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Datos de ejemplo (mock)
+    const MOCK = {
+      repos:[
+        {id:'repo-docs',title:'Documentos Corporativos',desc:'Políticas, manuales y procedimientos',count:128},
+        {id:'repo-proc',title:'Procesos y Procedimientos',desc:'Mapas de procesos y formatos',count:42},
+        {id:'repo-evid',title:'Evidencia y Auditorías',desc:'Registros, actas y evidencia de auditoría',count:78}
+      ],
+      news:[
+        {id:'n1',title:'Auditoría interna finalizada',img:'',excerpt:'La auditoría interna del sistema de calidad concluyó con 2 hallazgos menores.'},
+        {id:'n2',title:'Nueva versión de Política de Calidad',img:'',excerpt:'Se actualizó la política de calidad; revisar cambios antes del 15/10.'}
+      ],
+      gallery:[
+        {id:'g1',title:'Capacitación SST'},
+        {id:'g2',title:'Visita auditoría'},
+        {id:'g3',title:'Workshop calidad'}
+      ],
+      docs:{
+        'policy-01':{title:'Política de Calidad',type:'pdf',content:'<p>Política de calidad (versión mockup). Esta política establece el compromiso de Aviatur con la excelencia, la satisfacción del cliente y la mejora continua.</p>'},
+        'proc-ventas':{title:'Proceso de Ventas',type:'html',content:'<h4>Flujo de Proceso - Ventas</h4><ol><li>Recepción de solicitud</li><li>Validación</li><li>Emisión y entrega</li></ol>'}
+      },
+      videos:[
+        {id:'v1',title:'Inducción Calidad',src:'https://www.youtube.com/embed/dQw4w9WgXcQ'}
+      ]
+    }
+
+    // Estado
+    const state = {dark:false}
+
+    // Helpers
+    function $(s){return document.querySelector(s)}
+    function $all(s){return document.querySelectorAll(s)}
+
+    // Inicialización
+    document.addEventListener('DOMContentLoaded',()=>{
+      document.getElementById('last-sync').textContent = new Date().toLocaleString();
+      document.getElementById('kpi-docs').textContent = MOCK.repos.reduce((a,b)=>a+b.count,0)
+      document.getElementById('kpi-proc').textContent = MOCK.repos.length
+      document.getElementById('kpi-upd').textContent = MOCK.news.length
+      document.getElementById('kpi-sat').textContent = '88%'
+      document.getElementById('kpi-compl').textContent = '92%'
+      renderRepos(MOCK.repos)
+      renderNews(MOCK.news)
+      renderGallery(MOCK.gallery)
+    })
+
+    // Render functions
+    function renderRepos(list){
+      const cont = $('#repo-list');cont.innerHTML='';
+      list.forEach(r=>{
+        const el = document.createElement('div');el.className='repo';
+        el.innerHTML = `
+          <div class="ic">${r.title.split(' ').map(x=>x[0]).slice(0,2).join('')}</div>
+          <div class="meta">
+            <h4>${r.title}</h4>
+            <p>${r.desc} · <strong>${r.count}</strong></p>
+          </div>
+          <div class="actions">
+            <button class="btn ghost" onclick="openRepo('${r.id}')">Abrir</button>
+            <button class="btn" onclick="downloadRepo('${r.id}')">Descargar</button>
+          </div>
+        `;
+        cont.appendChild(el);
+      })
+    }
+
+    function renderNews(list){
+      const cont = $('#news-list');cont.innerHTML='';
+      list.forEach(n=>{
+        const item = document.createElement('div');item.className='news-item';
+        item.innerHTML = `<div style=\"width:8px;border-radius:6px;background:linear-gradient(180deg,var(--blue-bright),var(--accent))\"></div><div style=\"flex:1\"><strong>${n.title}</strong><div style=\"color:var(--muted);font-size:13px\">${n.excerpt}</div></div>`;
+        cont.appendChild(item);
+      })
+    }
+
+    function renderGallery(list){
+      const g = $('#gallery');g.innerHTML='';
+      list.forEach(i=>{
+        const t = document.createElement('div');t.className='thumb';t.textContent=i.title; t.onclick = ()=>openMedia(i);
+        g.appendChild(t);
+      })
+    }
+
+    // Actions
+    function loadRepositories(){
+      // Simula llamada a backend y actualiza UI
+      const $btn = event?.target; if($btn){$btn.disabled=true;$btn.textContent='Cargando...'}
+      setTimeout(()=>{
+        renderRepos(MOCK.repos);
+        document.getElementById('last-sync').textContent = new Date().toLocaleString();
+        if($btn){$btn.disabled=false;$btn.textContent='Cargar repositorios'}
+      },800)
+    }
+
+    function openRepo(id){
+      // Muestra lista de archivos simulados
+      const body = document.getElementById('modal-body');
+      body.innerHTML = `<p>Contenido del repositorio <strong>${id}</strong></p><ul><li><a href=\"#\" onclick=\"openDoc('policy-01')\">Política de Calidad.pdf</a></li><li><a href=\"#\" onclick=\"openDoc('proc-ventas')\">Proceso Ventas.docx</a></li></ul>`;
+      document.getElementById('modal-title').textContent = 'Repositorio: '+id;
+      $('#modal').classList.add('active');
+    }
+
+    function downloadRepo(id){
+      alert('Descargando paquete: '+id+' (simulado)')
+    }
+
+    function loadNews(){
+      const $btn = event?.target; if($btn){$btn.disabled=true;$btn.textContent='Buscando...'}
+      setTimeout(()=>{
+        renderNews(MOCK.news);
+        if($btn){$btn.disabled=false;$btn.textContent='Actualizar noticias'}
+      },700)
+    }
+
+    function openDoc(id){
+      const d = MOCK.docs[id];
+      if(!d)return alert('Documento no encontrado');
+      document.getElementById('modal-title').textContent = d.title;
+      const body = document.getElementById('modal-body');
+      if(d.type==='pdf'){
+        // Simulamos un visor con contenido HTML
+        body.innerHTML = `<div style=\"padding:12px;border-radius:8px;background:#f7f9fc\">${d.content}<hr><small style=\"color:var(--muted)\">Versión: 1.0 · Responsable: Gestión de Calidad</small></div>`;
+      }else{
+        body.innerHTML = d.content + '<hr><small style=\"color:var(--muted)\">Editar / Descargar (simulado)</small>';
+      }
+      $('#modal').classList.add('active');
+    }
+
+    function closeModal(){ $('#modal').classList.remove('active') }
+
+    function openMedia(item){
+      const body = document.getElementById('modal-body');
+      body.innerHTML = `<h4>${item.title}</h4><div style=\"height:200px;border-radius:8px;background:linear-gradient(135deg,#e6f6ff,#f3fff5);display:flex;align-items:center;justify-content:center\">Imagen / captura simulada</div><p style=\"color:var(--muted)\">Descripción breve de la imagen.</p>`;
+      document.getElementById('modal-title').textContent = 'Multimedia';
+      $('#modal').classList.add('active');
+    }
+
+    function openMediaCenter(){
+      const body = document.getElementById('modal-body');
+      body.innerHTML = `<h3>Centro Multimedia</h3><p>Videos disponibles:</p><div style=\"margin-top:12px\">${MOCK.videos.map(v=>`<div style=\"margin-bottom:12px\"><strong>${v.title}</strong><div style=\"margin-top:8px\"><iframe width=\"560\" height=\"315\" src=\"${v.src}\" title=\"video\" frameborder=\"0\" allow=\"accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture\" allowfullscreen></iframe></div></div>`).join('')}</div>`;
+      document.getElementById('modal-title').textContent = 'Centro Multimedia';
+      $('#modal').classList.add('active');
+    }
+
+    function openNewDocForm(){
+      const body = document.getElementById('modal-body');
+      body.innerHTML = `<h3>Subir nuevo documento</h3><form onsubmit=\"event.preventDefault();submitDoc();\"><div style=\"display:grid;gap:8px\"><input placeholder=\"Título\" required><select><option>Política</option><option>Procedimiento</option><option>Evidencia</option></select><textarea placeholder=\"Descripción\"></textarea><div style=\"display:flex;gap:8px;justify-content:flex-end\"><button class=\"btn ghost\" type=\"button\" onclick=\"closeModal()\">Cancelar</button><button class=\"btn\" type=\"submit\">Subir</button></div></div></form>`;
+      document.getElementById('modal-title').textContent = 'Subir documento';
+      $('#modal').classList.add('active');
+    }
+    function submitDoc(){
+      alert('Documento subido (simulado). Actualiza repositorios para ver cambios.');
+      closeModal();
+    }
+
+    function selectNode(name){
+      $all('.node').forEach(n=>n.classList.remove('active'));
+      event.target.classList.add('active');
+      // muestra info rápida
+      const body = document.getElementById('modal-body');
+      body.innerHTML = `<h4>${name}</h4><p style=\"color:var(--muted)\">Descripción breve del proceso '${name}'. Links rápidos a documentos relacionados.</p><ul><li><a href=\"#\" onclick=\"openDoc('proc-ventas')\">Procedimiento</a></li><li><a href=\"#\" onclick=\"openDoc('policy-01')\">Política</a></li></ul>`;
+      document.getElementById('modal-title').textContent = 'Proceso: '+name;
+      $('#modal').classList.add('active');
+    }
+
+    function openDocByEvent(e,id){e.preventDefault();openDoc(id)}
+
+    function toggleDark(){
+      state.dark = !state.dark;document.body.style.background = state.dark? '#081226' : 'linear-gradient(180deg,var(--bg),#e9eef6)';
+      // small adapt
+      if(state.dark){document.querySelectorAll('.card').forEach(c=>c.style.background='#061225');document.querySelectorAll('.card').forEach(c=>c.style.color='#e6f2ff');}else{document.querySelectorAll('.card').forEach(c=>c.style.background='var(--card)');document.querySelectorAll('.card').forEach(c=>c.style.color='inherit');}
+    }
+
+  </script>
+</body>
+</html>
